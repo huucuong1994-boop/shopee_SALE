@@ -2,7 +2,7 @@ const express = require('express');
 const app = express();
 
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static('.'));
 
 const DOMAIN = "https://YOUR-APP.onrender.com";
 const AFF_ID = "17300990486";
