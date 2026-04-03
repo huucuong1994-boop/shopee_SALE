@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tạo Link Shopee</title>
+</head>
+<body style="font-family:Arial;max-width:500px;margin:auto">
+
+<h2>🔥 Tạo Link Shopee Giảm Giá</h2>
+
+<input id="link" placeholder="Dán link Shopee" style="width:100%;padding:10px">
+<button onclick="convert()" style="width:100%;margin-top:10px">Tạo link</button>
+
+<p id="result"></p>
+<button onclick="copy()">Copy</button>
+
+<script>
+let currentLink = "";
+
+async function convert(){
+  const url = document.getElementById('link').value;
+
+  const res = await fetch('/convert', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ url })
+  });
+
+  const data = await res.json();
+  currentLink = data.affLink || "";
+  document.getElementById('result').innerText = currentLink || data.error;
+}
+
+function copy(){
+  if(!currentLink) return;
+  navigator.clipboard.writeText(currentLink);
+  alert("Đã copy!");
+}
+</script>
+
+</body>
+</html>
